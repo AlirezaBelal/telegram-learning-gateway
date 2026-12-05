@@ -208,7 +208,7 @@ deleting a file does not revoke history copies. Existing code remains [MIT](LICE
 
 ## Product website and engineering case study
 
-[Explore the architecture and installation guide](https://alirezabelal.github.io/telegram-learning-gateway/)
+[Explore the architecture and installation guide](https://alirezabelal.ir/telegram-learning-gateway/)
 
 The static website presents this source project, its actual Persian command
 modules, authenticated webhook architecture, transaction and privacy decisions,
