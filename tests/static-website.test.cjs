@@ -9,6 +9,9 @@ test('website is static and has no remaining simulator or browser network code',
 test('product identity, architecture CTA and source are explicit',()=>{
  for(const s of ['Telegram Learning Gateway','A clearer path through Telegram learning.','href="#architecture">Explore the Architecture','Self-hosted PHP/MySQL','No live Telegram service','https://github.com/AlirezaBelal/telegram-learning-gateway'])assert(html.includes(s),s);
 });
+test('canonical points to the exact inherited production URL',()=>{
+ assert.deepEqual([...html.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"/g)].map(([,url])=>url),['https://alirezabelal.ir/telegram-learning-gateway/']);
+});
 test('anchors are unique and all local links resolve',()=>{
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
  for(const [,id] of html.matchAll(/href="#([^"]+)"/g))assert(ids.includes(id),id);
